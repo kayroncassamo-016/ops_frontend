@@ -1,0 +1,23 @@
+<div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <app-upload-slot
+      title="1. Plano de Actividades"
+      hint="ficheiro .xlsx com a aba &ldquo;Mapa de acompanhamento&rdquo;"
+      [isLoading]="isPlanoLoading()"
+      [fileName]="planoFileName()"
+      (file)="planoFile.emit($event)"
+    />
+
+    <app-upload-slot
+      [title]="secondTitle()"
+      [hint]="secondHint()"
+      [isLoading]="isRawLoading()"
+      [fileName]="rawFileName()"
+      (file)="rawFile.emit($event)"
+    />
+  </div>
+
+  @if (error()) {
+    <p class="mt-4 text-center text-sm font-medium text-alert-500">{{ error() }}</p>
+  }
+</div>

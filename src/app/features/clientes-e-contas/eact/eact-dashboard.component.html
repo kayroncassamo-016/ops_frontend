@@ -1,0 +1,67 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-gray-100 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Folha detectada</p>
+      <p class="font-semibold text-gray-900">{{ plano().sheetName }}</p>
+    </div>
+    <div class="sm:text-right">
+      <p class="text-xs uppercase tracking-wide text-gray-500">Semana calculada</p>
+      <p class="font-semibold text-alert-500">{{ plano().targetPeriod ?? 'não identificado' }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4">
+    <app-kpi-card label="Encerradas" [value]="encerradas().current" [deltaPct]="encerradas().deltaPct" [icon]="building2Icon" accent="red" [emphasis]="true" />
+    <app-kpi-card label="Entidades Soltas" [value]="soltas().current" [deltaPct]="soltas().deltaPct" [icon]="unlinkIcon" accent="ink" />
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Composição</p>
+      <p class="text-xs text-gray-500">Encerradas vs. Entidades Soltas</p>
+      <div class="mt-2 flex h-56 items-center justify-center">
+        <app-donut-chart [data]="composicao()" />
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Comparação</p>
+      <p class="text-xs text-gray-500">{{ plano().targetPeriod }}</p>
+      <div class="mt-2 h-56">
+        <app-bar-chart [data]="barData()" fill="#e8342a" />
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Evolução de Encerradas</p>
+      <p class="text-xs text-gray-500">Últimos {{ trendEncerradas().length }} períodos disponíveis</p>
+      <div class="mt-2 h-56">
+        @if (trendEncerradas().length > 1) {
+          <app-area-trend-chart [data]="trendEncerradas()" gradientId="fillEact0" />
+        } @else {
+          <div class="flex h-full items-center justify-center text-sm text-gray-500">
+            Só há um período preenchido — carregue mais semanas para ver a evolução.
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Evolução de Entidades Soltas</p>
+      <p class="text-xs text-gray-500">Últimos {{ trendSoltas().length }} períodos disponíveis</p>
+      <div class="mt-2 h-56">
+        @if (trendSoltas().length > 1) {
+          <app-area-trend-chart [data]="trendSoltas()" gradientId="fillEact1" />
+        } @else {
+          <div class="flex h-full items-center justify-center text-sm text-gray-500">
+            Só há um período preenchido — carregue mais semanas para ver a evolução.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <p class="text-xs text-gray-500">Ficheiro EACT bruto: {{ raw().totalBruto.toLocaleString('pt-PT') }} linhas processadas.</p>
+</div>

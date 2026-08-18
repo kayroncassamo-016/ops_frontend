@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-gray-100 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Folha detectada</p>
+      <p class="font-semibold text-gray-900">{{ plano().sheetName }}</p>
+    </div>
+    <div class="sm:text-right">
+      <p class="text-xs uppercase tracking-wide text-gray-500">Semana calculada</p>
+      <p class="font-semibold text-alert-500">{{ plano().targetPeriod ?? 'não identificado' }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <app-kpi-card label="Ficheiro bruto" [value]="raw().totalBruto" [deltaPct]="null" [icon]="building2Icon" accent="ink" />
+    <app-kpi-card label="Classe DO (sem CCO)" [value]="raw().aposFiltroDO" [deltaPct]="null" [icon]="filterIcon" accent="ink" />
+    <app-kpi-card label="Sem contas internas" [value]="raw().semCI" [deltaPct]="null" [icon]="filterIcon" accent="ink" />
+    <app-kpi-card label="Sem duplicados" [value]="raw().semDuplicados" [deltaPct]="null" [icon]="copyIcon" accent="ink" />
+    <app-kpi-card label="Clientes sem assinantes" [value]="semAssinantes().current" [deltaPct]="semAssinantes().deltaPct" [icon]="usersIcon" accent="red" [emphasis]="true" />
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Composição do ficheiro bruto</p>
+      <p class="text-xs text-gray-500">Clientes sem assinantes vs. excluídos pelos filtros</p>
+      <div class="mt-2 flex h-56 items-center justify-center">
+        <app-donut-chart [data]="composicao()" />
+      </div>
+      <div class="mt-1 flex justify-center gap-4 text-xs text-gray-500">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-alert-500"></span> Sem assinantes</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-moza-700"></span> Excluídas</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Funil de filtragem</p>
+      <p class="text-xs text-gray-500">{{ plano().targetPeriod }}</p>
+      <div class="mt-2 h-64">
+        <app-bar-chart [data]="funil()" fill="#f59e0b" />
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+    <p class="text-sm font-semibold text-gray-900">Evolução de &ldquo;Cliente sem assinantes&rdquo;</p>
+    <p class="text-xs text-gray-500">Últimos {{ trend().length }} períodos disponíveis no ficheiro</p>
+    <div class="mt-2 h-64">
+      @if (trend().length > 1) {
+        <app-area-trend-chart [data]="trend()" gradientId="fillTrendAssinantes" />
+      } @else {
+        <div class="flex h-full items-center justify-center text-sm text-gray-500">
+          Este ficheiro só tem um período preenchido — carregue versões de semanas diferentes para ver a evolução.
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+
+
+<div
+  class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6"
+  [class.ring-1]="emphasis()"
+  [class.ring-alert-500/20]="emphasis()"
+>
+  <div class="flex items-start justify-between">
+
+    <span
+      class="flex h-9 w-9 items-center justify-center rounded-xl"
+      [class]="accentClass()"
+    >
+      <ng-container
+        *ngComponentOutlet="icon()"
+      ></ng-container>
+    </span>
+
+    @if (hasDelta()) {
+      <span
+        class="flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-medium"
+        [class]="deltaBadgeClass()"
+      >
+
+        @if (isUp()) {
+          <svg lucideArrowUpRight class="h-3 w-3"></svg>
+        } @else if (isDown()) {
+          <svg lucideArrowDownRight class="h-3 w-3"></svg>
+        } @else {
+          <svg lucideMinus class="h-3 w-3"></svg>
+        }
+
+        {{ deltaAbsPct() }}%
+      </span>
+    }
+
+  </div>
+
+  <p
+    class="mt-4 font-mono text-3xl font-semibold tracking-tight text-gray-900"
+  >
+    {{ formattedValue() }}
+  </p>
+
+  <p class="mt-1 text-sm text-gray-500">
+    {{ label() }}
+  </p>
+</div>

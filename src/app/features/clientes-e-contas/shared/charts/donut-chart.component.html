@@ -1,0 +1,134 @@
+<!-- <svg [attr.width]="size" [attr.height]="size" [attr.viewBox]="'0 0 ' + size + ' ' + size">
+  @for (slice of slices(); track slice.name) {
+    @if (slice.path) {
+      <path [attr.d]="slice.path" [attr.fill]="slice.fill">
+        <title>{{ slice.name }}: {{ formatValue(slice.value) }}</title>
+      </path>
+    }
+  }
+</svg> -->
+<!-- <svg
+  class="donut-chart block"
+  [attr.width]="size"
+  [attr.height]="size"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  @for (slice of slices(); track slice.name; let i = $index) {
+    @if (slice.path) {
+      <path
+        class="donut-slice"
+        [attr.d]="slice.path"
+        [attr.fill]="slice.fill"
+        [style.animation-delay]="(i * 90) + 'ms'"
+      >
+        <title>
+          {{ slice.name }}: {{ formatValue(slice.value) }}
+        </title>
+      </path>
+    }
+  }
+</svg>
+
+<style>
+  .donut-slice {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation:
+      donut-enter
+      700ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      forwards;
+
+    opacity: 0;
+    transform: scale(0.86);
+  }
+
+  @keyframes donut-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style> -->
+<!-- <svg
+  class="block"
+  [attr.width]="size"
+  [attr.height]="size"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  @for (
+    slice of slices();
+    track slice.name
+  ) {
+    @if (animatedPath(slice)) {
+      <path
+        [attr.d]="animatedPath(slice)"
+        [attr.fill]="slice.fill"
+      >
+        <title>
+          {{ slice.name }}:
+          {{ formatValue(slice.value) }}
+        </title>
+      </path>
+    }
+  }
+</svg> -->
+
+<!-- <svg
+  #chartHost
+  class="block"
+  [attr.width]="size"
+  [attr.height]="size"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  @for (
+    slice of slices();
+    track slice.name
+  ) {
+    @if (animatedPath(slice)) {
+      <path
+        [attr.d]="animatedPath(slice)"
+        [attr.fill]="slice.fill"
+      >
+        <title>
+          {{ slice.name }}:
+          {{ formatValue(slice.value) }}
+        </title>
+      </path>
+    }
+  }
+</svg> -->
+
+<svg
+  #chartHost
+  class="block"
+  [attr.width]="size"
+  [attr.height]="size"
+  [attr.viewBox]="'0 0 ' + size + ' ' + size"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  @for (
+    slice of slices();
+    track slice.name
+  ) {
+    @if (animatedPath(slice)) {
+      <path
+        [attr.d]="animatedPath(slice)"
+        [attr.fill]="slice.fill"
+      >
+        <title>
+          {{ slice.name }}:
+          {{ formatValue(slice.value) }}
+        </title>
+      </path>
+    }
+  }
+</svg>

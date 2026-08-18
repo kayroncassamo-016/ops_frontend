@@ -1,0 +1,59 @@
+<!-- <div class="flex flex-col gap-5">
+  <app-page-title [title]="'USSD Moza Já'" [description]="Identifica a 1.ª semana em branco na secção "Contactos (Contas vs Moza Já) e calcula os seus valores a partir do export USSD." />
+
+  <section class="mb-10">
+    <app-dual-upload-zone
+      secondTitle="2. Export USSD — Moza Já"
+      secondHint="ficheiro .xlsx &ldquo;Export Worksheet&rdquo;"
+      [isPlanoLoading]="isPlanoLoading()"
+      [isRawLoading]="isRawLoading()"
+      [error]="error()"
+      [planoFileName]="planoFileName()"
+      [rawFileName]="rawFileName()"
+      (planoFile)="handlePlanoFile($event)"
+      (rawFile)="handleRawFile($event)"
+    />
+  </section>
+
+  @if (result() && rawParsed()) {
+    <section>
+      <app-ussd-dashboard [plano]="result()!" [raw]="rawParsed()!" />
+    </section>
+  }
+</div> -->
+<div>
+  <section class="mb-10">
+    <p class="mb-2 font-mono text-xs uppercase tracking-widest text-moza-red">
+      USSD Moza Já &rarr; c&aacute;lculo autom&aacute;tico
+    </p>
+    <h1 class="font-display text-3xl font-semibold leading-tight text-moza-ink sm:text-4xl">
+      Servi&ccedil;os da semana, convergentes e divergentes.
+    </h1>
+    <p class="mt-3 max-w-2xl text-moza-slate">
+      Carregue os dois ficheiros. Identificamos a 1&ordf; semana ainda por preencher na sec&ccedil;&atilde;o
+      &ldquo;Contactos (Contas vs Moza J&aacute;)&rdquo; do Plano, e calculamos os seus valores a partir do
+      export USSD (sem encerradas, sem duplicados por cliente, &uacute;ltimos 7 dias do pr&oacute;prio
+      ficheiro, e compara&ccedil;&atilde;o com os telefones Banka).
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <app-dual-upload-zone
+      secondTitle="2. Export USSD — Moza Já"
+      secondHint="ficheiro .xlsx &ldquo;Export Worksheet&rdquo;"
+      [isPlanoLoading]="isPlanoLoading()"
+      [isRawLoading]="isRawLoading()"
+      [error]="error()"
+      [planoFileName]="planoFileName()"
+      [rawFileName]="rawFileName()"
+      (planoFile)="handlePlanoFile($event)"
+      (rawFile)="handleRawFile($event)"
+    />
+  </section>
+
+  @if (result() && rawParsed()) {
+    <section>
+      <app-ussd-dashboard [plano]="result()!" [raw]="rawParsed()!" />
+    </section>
+  }
+</div>

@@ -1,0 +1,66 @@
+<!-- <div>
+  <div class="grid gap-4 md:grid-cols-3">
+    <app-upload-slot
+      title="1. Plano de Actividades"
+      hint="ficheiro .xlsx com a aba &ldquo;Mapa de acompanhamento&rdquo;"
+      [isLoading]="isPlanoLoading()"
+      [fileName]="planoFileName()"
+      (file)="planoFile.emit($event)"
+    />
+
+    <app-upload-slot
+      title="2. Contas Menor"
+      hint="ficheiro .xlsx com a lista de contas e datas de nascimento"
+      [isLoading]="isContasMenorLoading()"
+      [fileName]="contasMenorFileName()"
+      (file)="contasMenorFile.emit($event)"
+    />
+
+    <app-upload-slot
+      title="3. Lista de Ag\u00eancias"
+      hint="ficheiro .xlsx com Balc\u00e3o, Unidade de Neg\u00f3cio e Direc\u00e7\u00e3o"
+      [isLoading]="isAgenciasLoading()"
+      [fileName]="agenciasFileName()"
+      (file)="agenciasFile.emit($event)"
+    />
+  </div>
+
+  @if (error()) {
+    <p class="mt-4 text-center text-sm font-medium text-alert-500">{{ error() }}</p>
+  }
+</div> -->
+<div>
+  <div class="grid gap-4 md:grid-cols-3">
+
+    <app-upload-slot
+      title="1. Plano de Actividades"
+      hint="ficheiro .xlsx com a aba &ldquo;Mapa de acompanhamento&rdquo;"
+      [isLoading]="isPlanoLoading()"
+      [fileName]="planoFileName()"
+      (file)="planoFile.emit($event)"
+    />
+
+    <app-upload-slot
+      title="2. Contas Menor"
+      hint="ficheiro .xlsx com a lista de contas e datas de nascimento"
+      [isLoading]="isContasMenorLoading()"
+      [fileName]="contasMenorFileName()"
+      (file)="contasMenorFile.emit($event)"
+    />
+
+    <app-upload-slot
+      title="3. Lista de Agências"
+      hint="ficheiro .xlsx com Balcão, Unidade de Negócio e Direcção"
+      [isLoading]="isAgenciasLoading()"
+      [fileName]="agenciasFileName()"
+      (file)="agenciasFile.emit($event)"
+    />
+
+  </div>
+
+  @if (error()) {
+    <p class="mt-4 text-center text-sm font-medium text-alert-500">
+      {{ error() }}
+    </p>
+  }
+</div>

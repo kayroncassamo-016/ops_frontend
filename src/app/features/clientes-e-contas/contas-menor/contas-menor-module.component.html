@@ -1,0 +1,44 @@
+<div class="flex flex-col gap-5">
+  <app-page-title [title]="'Contas Menor'" [description]="'Identifica a 1.ª semana em branco no Plano de Actividades e calcula os valores a partir das datas de nascimento no ficheiro Contas Menor.'" />
+
+  <section class="mb-10">
+    <app-upload-zone
+      [isPlanoLoading]="isPlanoLoading()"
+      [isContasMenorLoading]="isContasMenorLoading()"
+      [isAgenciasLoading]="isAgenciasLoading()"
+      [error]="error()"
+      [planoFileName]="planoFileName()"
+      [contasMenorFileName]="contasMenorFileName()"
+      [agenciasFileName]="agenciasFileName()"
+      (planoFile)="handlePlanoFile($event)"
+      (contasMenorFile)="handleContasMenorFile($event)"
+      (agenciasFile)="handleAgenciasFile($event)"
+    />
+  </section>
+
+  @if (canGenerateReport()) {
+    <section class="mb-10">
+      <div class="flex flex-col items-center justify-between gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100 sm:flex-row">
+        <div>
+          <p class="text-base font-semibold text-gray-900">Relatório de Contas Menor</p>
+          <p class="mt-1 text-sm text-gray-500">Cruze Contas Menor com a Lista de Agências e gere o ficheiro para comunicação.</p>
+        </div>
+
+        <button
+          type="button"
+          (click)="handleDownloadReport()"
+          [disabled]="isReportLoading()"
+          class="rounded-full bg-alert-500 px-6 py-3 text-sm font-medium text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-alert-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {{ isReportLoading() ? 'A gerar relatório…' : 'Baixar relatório Excel' }}
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (result()) {
+    <section>
+      <app-contas-menor-dashboard [result]="result()!" />
+    </section>
+  }
+</div>

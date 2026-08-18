@@ -1,0 +1,82 @@
+<div class="space-y-6">
+  <!-- Header strip -->
+  <div class="flex flex-col gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-gray-100 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Folha detectada</p>
+      <p class="font-semibold text-gray-900">{{ result().sheetName }}</p>
+    </div>
+    <div class="sm:text-right">
+      <p class="text-xs uppercase tracking-wide text-gray-500">Período mais recente</p>
+      <p class="font-semibold text-alert-500">{{ result().reportPeriod ?? 'não identificado' }}</p>
+    </div>
+  </div>
+
+  <!-- KPI row -->
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <app-kpi-card label="Contas Menor (total)" [value]="total().current" [deltaPct]="total().deltaPct" [icon]="usersIcon" accent="ink" [emphasis]="true" />
+    <app-kpi-card label="Com maioridade atingida" [value]="atingida().current" [deltaPct]="atingida().deltaPct" [icon]="userCheckIcon" accent="red" />
+    <app-kpi-card label="Por atingir maioridade" [value]="porAtingir().current" [deltaPct]="porAtingir().deltaPct" [icon]="hourglassIcon" accent="ink" />
+    <app-kpi-card label="Nos próximos 3 meses" [value]="proximos3m().current" [deltaPct]="proximos3m().deltaPct" [icon]="alarmClockCheckIcon" accent="gold" />
+    <app-kpi-card label="Superior a 3 meses" [value]="superior3m().current" [deltaPct]="superior3m().deltaPct" [icon]="calendarClockIcon" accent="ink" />
+  </div>
+
+  <!-- Chart row 1: composition + urgency + clock -->
+  <div class="grid gap-4 lg:grid-cols-3">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Composição das Contas Menor</p>
+      <p class="text-xs text-gray-500">Maioridade atingida vs. ainda por atingir</p>
+      <div class="mt-2 flex h-56 items-center justify-center">
+        <app-donut-chart [data]="composicao()" />
+      </div>
+      <div class="mt-1 flex justify-center gap-4 text-xs text-gray-500">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-alert-500"></span> Atingida</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-moza-700"></span> Por atingir</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Urgência dentro de &ldquo;Por atingir&rdquo;</p>
+      <p class="text-xs text-gray-500">Próximos 3 meses vs. superior a 3 meses</p>
+      <div class="mt-2 flex h-56 items-center justify-center">
+        <app-donut-chart [data]="urgencia()" />
+      </div>
+      <div class="mt-1 flex justify-center gap-4 text-xs text-gray-500">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-alert-500"></span> ≤ 3 meses</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-500"></span> &gt; 3 meses</span>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Relógio da Maioridade</p>
+      <p class="text-xs text-gray-500">% dos clientes &ldquo;por atingir&rdquo; que viram adultos em breve</p>
+      <div class="mt-1 flex items-center justify-center">
+        <app-majority-clock [proximos3m]="proximos3m().current" [superior3m]="superior3m().current" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart row 2: bar comparison + trend -->
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Comparação por categoria</p>
+      <p class="text-xs text-gray-500">{{ result().reportPeriod }}</p>
+      <div class="mt-2 h-64">
+        <app-bar-chart [data]="barData()" fill="#e8342a" />
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Evolução de &ldquo;Contas Menor&rdquo;</p>
+      <p class="text-xs text-gray-500">Últimos {{ trend().length }} períodos disponíveis no ficheiro</p>
+      <div class="mt-2 h-64">
+        @if (trend().length > 1) {
+          <app-area-trend-chart [data]="trend()" gradientId="fillTrend" />
+        } @else {
+          <div class="flex h-full items-center justify-center text-sm text-gray-500">
+            Este ficheiro só tem um período preenchido — carregue versões de semanas diferentes para ver a evolução.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

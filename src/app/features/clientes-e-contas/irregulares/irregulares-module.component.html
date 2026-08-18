@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-5">
+  <app-page-title [title]="'Irregulares no WF'" [description]="'Separa o Antigo e o novo Workflow, remove encerradas e duplicados por contrato, e calcula Bloqueadas, Anuladas e Desbloqueadas com condicionalismo.'" />
+
+  <section class="mb-10">
+    <app-dual-upload-zone
+      secondTitle="2. Contas Irregulares WF"
+      secondHint="ficheiro .xlsx &ldquo;Export Worksheet&rdquo;"
+      [isPlanoLoading]="isPlanoLoading()"
+      [isRawLoading]="isRawLoading()"
+      [error]="error()"
+      [planoFileName]="planoFileName()"
+      [rawFileName]="rawFileName()"
+      (planoFile)="handlePlanoFile($event)"
+      (rawFile)="handleRawFile($event)"
+    />
+  </section>
+
+  @if (result() && rawParsed()) {
+    <section>
+      <app-irregulares-dashboard [plano]="result()!" [raw]="rawParsed()!" />
+    </section>
+  }
+</div>

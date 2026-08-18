@@ -1,0 +1,246 @@
+<!-- <div
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+  class="relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors duration-200"
+  [class.border-alert-500]="dragOver()"
+  [class.bg-alert-50]="dragOver()"
+  [class.border-gray-100]="!dragOver()"
+  [class.bg-white/60]="!dragOver()"
+>
+  <div class="flex flex-col items-center gap-3 px-6 py-10 text-center">
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full transition-colors"
+      [class.bg-alert-500]="dragOver()"
+      [class.text-white]="dragOver()"
+      [class.bg-emerald-50]="!dragOver() && fileName()"
+      [class.text-emerald-600]="!dragOver() && fileName()"
+      [class.bg-alert-50]="!dragOver() && !fileName()"
+      [class.text-alert-500]="!dragOver() && !fileName()"
+    >
+      @if (isLoading()) {
+        <svg lucideLoader2 class="h-6 w-6 animate-spin"></svg>
+      } @else if (fileName()) {
+        <svg lucideCheckCircle2 class="h-6 w-6"></svg>
+      } @else {
+        <svg lucideUploadCloud class="h-6 w-6"></svg>
+      }
+    </div>
+
+    <div>
+      <p class="text-base font-semibold text-gray-900">{{ title() }}</p>
+      <p class="mt-1 text-xs text-gray-500">
+        {{ isLoading() ? 'A processar\u2026' : (fileName() ?? hint()) }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="fileInput.click()"
+      class="rounded-full bg-alert-500 px-5 py-2 text-xs font-medium text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-alert-600 active:scale-[0.98]"
+    >
+      {{ fileName() ? 'Trocar ficheiro' : 'Escolher ficheiro' }}
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls"
+      class="hidden"
+      (change)="onInputChange($event)"
+    />
+  </div>
+</div> -->
+<!-- <div
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+  class="relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors duration-200"
+  [class.border-alert-500]="dragOver()"
+  [class.bg-alert-50]="dragOver()"
+  [class.border-gray-100]="!dragOver()"
+  [class.bg-white/60]="!dragOver()"
+>
+  <div class="flex flex-col items-center gap-3 px-6 py-10 text-center">
+
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full transition-colors"
+      [class.bg-alert-500]="dragOver()"
+      [class.text-white]="dragOver()"
+      [class.bg-emerald-50]="!dragOver() && fileName()"
+      [class.text-emerald-600]="!dragOver() && fileName()"
+      [class.bg-alert-50]="!dragOver() && !fileName()"
+      [class.text-alert-500]="!dragOver() && !fileName()"
+    >
+      @if (isLoading()) {
+        <svg
+          [lucideIcon]="loader2"
+          class="h-6 w-6 animate-spin"
+        ></svg>
+      } @else if (fileName()) {
+        <svg
+          [lucideIcon]="checkCircle2"
+          class="h-6 w-6"
+        ></svg>
+      } @else {
+        <svg
+          [lucideIcon]="uploadCloud"
+          class="h-6 w-6"
+        ></svg>
+      }
+    </div>
+
+    <div>
+      <p class="text-base font-semibold text-gray-900">
+        {{ title() }}
+      </p>
+
+      <p class="mt-1 text-xs text-gray-500">
+        {{ isLoading() ? 'A processar…' : (fileName() ?? hint()) }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="fileInput.click()"
+      class="rounded-full bg-alert-500 px-5 py-2 text-xs font-medium text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-alert-600 active:scale-[0.98]"
+    >
+      {{ fileName() ? 'Trocar ficheiro' : 'Escolher ficheiro' }}
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls"
+      class="hidden"
+      (change)="onInputChange($event)"
+    />
+
+  </div>
+</div> -->
+<!-- 
+<div
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+  class="relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors duration-200"
+  [class.border-alert-500]="dragOver()"
+  [class.bg-alert-50]="dragOver()"
+  [class.border-gray-100]="!dragOver()"
+  [class.bg-white/60]="!dragOver()"
+>
+  <div class="flex flex-col items-center gap-3 px-6 py-10 text-center">
+
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full transition-colors"
+      [class.bg-alert-500]="dragOver()"
+      [class.text-white]="dragOver()"
+      [class.bg-emerald-50]="!dragOver() && fileName()"
+      [class.text-emerald-600]="!dragOver() && fileName()"
+      [class.bg-alert-50]="!dragOver() && !fileName()"
+      [class.text-alert-500]="!dragOver() && !fileName()"
+    >
+      @if (isLoading()) {
+        <svg
+          lucideLoader2
+          class="h-6 w-6 animate-spin"
+        ></svg>
+      } @else if (fileName()) {
+        <svg
+          lucideCheckCircle2
+          class="h-6 w-6"
+        ></svg>
+      } @else {
+        <svg
+          lucideUploadCloud
+          class="h-6 w-6"
+        ></svg>
+      }
+    </div>
+
+    <div>
+      <p class="text-base font-semibold text-gray-900">
+        {{ title() }}
+      </p>
+
+      <p class="mt-1 text-xs text-gray-500">
+        {{ isLoading() ? 'A processar…' : (fileName() ?? hint()) }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="fileInput.click()"
+      class="rounded-full bg-alert-500 px-5 py-2 text-xs font-medium text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-alert-600 active:scale-[0.98]"
+    >
+      {{ fileName() ? 'Trocar ficheiro' : 'Escolher ficheiro' }}
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls"
+      class="hidden"
+      (change)="onInputChange($event)"
+    />
+
+  </div>
+</div> -->
+
+<div
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+  class="relative overflow-hidden rounded-2xl border-2 border-dashed transition-colors duration-200"
+  [class.border-alert-500]="dragOver()"
+  [class.bg-alert-50]="dragOver()"
+  [class.border-gray-100]="!dragOver()"
+  [class.bg-white/60]="!dragOver()"
+>
+  <div class="flex flex-col items-center gap-3 px-6 py-10 text-center">
+
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full transition-colors"
+      [class.bg-alert-500]="dragOver()"
+      [class.text-white]="dragOver()"
+      [class.bg-emerald-50]="!dragOver() && fileName()"
+      [class.text-emerald-600]="!dragOver() && fileName()"
+      [class.bg-alert-50]="!dragOver() && !fileName()"
+      [class.text-alert-500]="!dragOver() && !fileName()"
+    >
+      @if (isLoading()) {
+        <svg lucideLoader2 class="h-6 w-6 animate-spin"></svg>
+      } @else if (fileName()) {
+        <svg lucideCheckCircle2 class="h-6 w-6"></svg>
+      } @else {
+        <svg lucideUploadCloud class="h-6 w-6"></svg>
+      }
+    </div>
+
+    <div>
+      <p class="text-base font-semibold text-gray-900">
+        {{ title() }}
+      </p>
+
+      <p class="mt-1 text-xs text-gray-500">
+        {{ isLoading() ? 'A processar…' : (fileName() ?? hint()) }}
+      </p>
+    </div>
+
+    <button
+      type="button"
+      (click)="fileInput.click()"
+      class="rounded-full bg-alert-500 px-5 py-2 text-xs font-medium text-white shadow-sm transition-transform hover:scale-[1.02] hover:bg-alert-600 active:scale-[0.98]"
+    >
+      {{ fileName() ? 'Trocar ficheiro' : 'Escolher ficheiro' }}
+    </button>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".xlsx,.xls"
+      class="hidden"
+      (change)="onInputChange($event)"
+    />
+  </div>
+</div>

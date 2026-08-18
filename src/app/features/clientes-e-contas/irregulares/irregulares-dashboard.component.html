@@ -1,0 +1,57 @@
+<div class="space-y-6">
+  <div class="flex flex-col gap-1 rounded-2xl bg-white px-4 py-4 shadow-sm ring-1 ring-gray-100 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-gray-500">Janela do condicionalismo (WF actual)</p>
+      <p class="font-semibold text-gray-900">{{ fmtInicioJanela() }} — {{ fmtRefDate() }}</p>
+    </div>
+    <div class="sm:text-right">
+      <p class="text-xs uppercase tracking-wide text-gray-500">Semana no Plano de Actividades</p>
+      <p class="font-semibold text-alert-500">{{ plano().targetPeriod ?? 'não identificado' }}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <app-kpi-card label="Total Irregulares no WF (antigo + actual)" [value]="raw().totalGeral" [deltaPct]="null" [icon]="layersIcon" accent="red" [emphasis]="true" />
+    <app-kpi-card label="Irregulares — Antigo WF" [value]="raw().totalAntigo" [deltaPct]="null" [icon]="shieldCheckIcon" accent="ink" />
+    <app-kpi-card label="Irregulares — WF actual" [value]="raw().totalNovo" [deltaPct]="null" [icon]="shieldCheckIcon" accent="ink" />
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <app-kpi-card label="Bloqueadas (Antigo WF)" [value]="bloqAntigo().current" [deltaPct]="bloqAntigo().deltaPct" [icon]="lockIcon" accent="ink" />
+    <app-kpi-card label="Anuladas (WF actual)" [value]="anuladasNovo().current" [deltaPct]="anuladasNovo().deltaPct" [icon]="banIcon" accent="gold" />
+    <app-kpi-card label="Bloqueadas (WF actual)" [value]="bloqNovo().current" [deltaPct]="bloqNovo().deltaPct" [icon]="lockIcon" accent="red" [emphasis]="true" />
+    <app-kpi-card label="Desbl. c/ condicionalismo" [value]="condNovo().current" [deltaPct]="condNovo().deltaPct" [icon]="unlockIcon" accent="ink" />
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Composição (WF actual)</p>
+      <p class="text-xs text-gray-500">Bloqueadas vs. Anuladas vs. Desbloqueadas c/ condicionalismo</p>
+      <div class="mt-2 flex h-56 items-center justify-center">
+        <app-donut-chart [data]="composicao()" />
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+      <p class="text-sm font-semibold text-gray-900">Comparação por categoria</p>
+      <p class="text-xs text-gray-500">{{ plano().targetPeriod }}</p>
+      <div class="mt-2 h-64">
+        <app-bar-chart [data]="barData()" fill="#e8342a" />
+      </div>
+    </div>
+  </div>
+
+  <div class="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-gray-100 sm:p-6">
+    <p class="text-sm font-semibold text-gray-900">Evolução de &ldquo;Bloqueadas (WF actual)&rdquo;</p>
+    <p class="text-xs text-gray-500">Últimos {{ trend().length }} períodos disponíveis no Plano de Actividades</p>
+    <div class="mt-2 h-64">
+      @if (trend().length > 1) {
+        <app-area-trend-chart [data]="trend()" gradientId="fillTrendIrreg" />
+      } @else {
+        <div class="flex h-full items-center justify-center text-sm text-gray-500">
+          Este ficheiro só tem um período preenchido — carregue versões de semanas diferentes para ver a evolução.
+        </div>
+      }
+    </div>
+  </div>
+</div>
